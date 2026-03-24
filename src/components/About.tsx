@@ -2,7 +2,7 @@ import { Terminal, Code, Cpu } from 'lucide-react';
 
 const About = () => {
   return (
-    <section id="about" className="relative py-24 bg-[#0a0e1a] z-10 border-t border-[#8ff5ff]/10">
+    <section id="about" className="relative py-24 bg-transparent z-10 border-t border-[#8ff5ff]/10">
       <div className="max-w-7xl mx-auto px-6">
         
         {/* Section Header */}

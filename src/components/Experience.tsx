@@ -27,7 +27,7 @@ const Experience = () => {
   ];
 
   return (
-    <section id="experience" className="relative py-24 bg-[#0a0e1a] z-10">
+    <section id="experience" className="relative py-24 bg-transparent z-10 border-t border-[#8ff5ff]/10">
       
       {/* Background Grid Pattern */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(114,117,133,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(114,117,133,0.02)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none"></div>

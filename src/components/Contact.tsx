@@ -1,6 +1,6 @@
 const Contact = () => {
   return (
-    <section id="contact" className="relative py-24 bg-[#0a0e1a] z-10 border-t border-[#8ff5ff]/10 overflow-hidden">
+    <section id="contact" className="relative py-24 bg-transparent z-10 border-t border-[#8ff5ff]/10 overflow-hidden">
       
       {/* Heavy glow effect on bottom right */}
       <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-[#8ff5ff]/5 blur-[150px] pointer-events-none"></div>
