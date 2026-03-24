@@ -8,7 +8,7 @@ interface IntroSequenceProps {
 }
 
 export default function IntroSequence({ onComplete }: IntroSequenceProps) {
-  const [phase, setPhase] = useState<'typing' | 'model' | 'transitioning' | 'done'>('typing');
+  const [phase, setPhase] = useState<'typing' | 'glitch' | 'model' | 'transitioning' | 'done'>('typing');
   const [text, setText] = useState('');
   const [showCursor, setShowCursor] = useState(true);
   const [splineApp, setSplineApp] = useState<Application | null>(null);
@@ -31,8 +31,14 @@ export default function IntroSequence({ onComplete }: IntroSequenceProps) {
       if (currentIndex === fullText.length) {
         clearInterval(typingInterval);
         setTimeout(() => {
-          setPhase('model');
-        }, 1200); // Wait a bit before showing the model
+          setPhase('glitch');
+
+          // Wait for glitch out animation to finish before showing the model
+          setTimeout(() => {
+            setPhase('model');
+          }, 600); 
+
+        }, 1000); // Wait a second to let the user read before glitching out
       }
     }, 45); // Adjust typing speed here
 
@@ -95,8 +101,8 @@ export default function IntroSequence({ onComplete }: IntroSequenceProps) {
   return (
     <div className={`intro-container ${phase === 'transitioning' ? 'fade-out' : ''}`}>
       {/* Typing Phase */}
-      {(phase === 'typing' || phase === 'model') && (
-        <div className={`terminal-text ${phase === 'model' ? 'fade-out-quick' : ''}`}>
+      {(phase === 'typing' || phase === 'glitch') && (
+        <div className={`terminal-text ${phase === 'glitch' ? 'glitch-out-text' : ''}`}>
           {text.split('\n').map((line, i) => (
             <div key={i}>{line}</div>
           ))}
@@ -106,8 +112,8 @@ export default function IntroSequence({ onComplete }: IntroSequenceProps) {
 
       {/* 3D Model Phase */}
       {(phase === 'model' || phase === 'transitioning') && (
-        <div className={`spline-wrapper ${phase === 'model' ? 'fade-in' : ''} ${phase === 'transitioning' ? 'fade-out-scene' : ''}`}>
-          <div className="spline-hint">CLICK SYSTEM BATTERY TO INITIALIZE</div>
+        <div className={`spline-wrapper ${phase === 'model' ? 'power-on' : ''} ${phase === 'transitioning' ? 'fade-out-scene' : ''}`}>
+          <div className={`spline-hint ${phase === 'model' ? 'hint-delay' : ''}`}>CLICK SYSTEM BATTERY TO INITIALIZE</div>
           
           {/* We set pointer-events: none on the spline to kill native camera look-at and hover styles */}
           <div className="spline-scene-lock">
