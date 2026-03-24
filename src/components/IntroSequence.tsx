@@ -64,11 +64,11 @@ export default function IntroSequence({ onComplete }: IntroSequenceProps) {
         gridObject.scale.z = gridScaleRef.current.z;
       }
       
-      // Give the Spline scene 3 seconds to play out the grid and the press before fading out
+      // Give the Spline scene 3.5 seconds to play out the grid and the press before fading out
       setTimeout(() => {
         setPhase('done');
         onComplete();
-      }, 3000);
+      }, 3500);
     }
   }, [phase, onComplete, splineApp]);
 
