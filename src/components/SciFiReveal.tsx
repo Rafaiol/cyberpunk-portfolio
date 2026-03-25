@@ -13,11 +13,15 @@ const SciFiReveal: React.FC<SciFiRevealProps> = ({
   children, 
   width = 'w-auto', 
   delay = 0, 
-  duration = 0.6,
+  duration = 1.2, // Increased from 0.6 to 1.2
   direction = 'up'
 }) => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-50px' });
+  
+  // margin "-100px" means it triggers when it's 100px inside the viewport
+  // but for the first section (Hero), this might delay it too much or cause issues on small screens.
+  // We use margin "0px" to trigger as soon as it enters.
+  const isInView = useInView(ref, { once: true, margin: '0px' });
   const controls = useAnimation();
 
   useEffect(() => {
@@ -26,35 +30,57 @@ const SciFiReveal: React.FC<SciFiRevealProps> = ({
     }
   }, [isInView, controls]);
 
-  const yOffset = direction === 'up' ? 40 : direction === 'down' ? -40 : 0;
-  const xOffset = direction === 'left' ? 40 : direction === 'right' ? -40 : 0;
+  const yOffset = direction === 'up' ? 80 : direction === 'down' ? -80 : 0;
+  const xOffset = direction === 'left' ? 80 : direction === 'right' ? -80 : 0;
 
   return (
-    <div ref={ref} className={`relative ${width}`}>
+    <div ref={ref} className={`relative block ${width} overflow-hidden`}>
+      {/* Scanning Line Effect */}
+      <motion.div
+        variants={{
+          hidden: { top: '0%', opacity: 0 },
+          visible: { 
+            top: '100%', 
+            opacity: [0, 0.8, 0.8, 0],
+            transition: { 
+              duration: duration * 0.8, 
+              delay: delay + 0.1, 
+              ease: 'linear' 
+            }
+          }
+        }}
+        initial="hidden"
+        animate={controls}
+        className="absolute left-0 right-0 h-[2px] bg-[#8ff5ff] shadow-[0_0_15px_#8ff5ff] z-50 pointer-events-none"
+      />
+
+      {/* Main Content Reveal */}
       <motion.div
         variants={{
           hidden: { 
             opacity: 0, 
             y: yOffset,
             x: xOffset,
-            filter: 'blur(12px) brightness(1.5)', 
-            scale: 0.98 
+            filter: 'blur(20px) contrast(1.5)', 
+            scale: 1.05,
+            clipPath: 'polygon(0 0, 100% 0, 100% 0, 0 0)' // Start wiped out
           },
           visible: { 
             opacity: 1, 
             y: 0, 
             x: 0,
-            filter: 'blur(0px) brightness(1)', 
-            scale: 1 
+            filter: 'blur(0px) contrast(1)', 
+            scale: 1,
+            clipPath: 'polygon(0 -20%, 100% -20%, 100% 120%, 0 120%)', // End fully revealed (with overflow buffer)
+            transition: { 
+              duration: duration, 
+              delay: delay, 
+              ease: [0.16, 1, 0.3, 1] // ease-out-expo
+            }
           },
         }}
         initial="hidden"
         animate={controls}
-        transition={{ 
-          duration: duration, 
-          delay: delay, 
-          ease: [0.22, 1, 0.36, 1] 
-        }}
       >
         {children}
       </motion.div>
