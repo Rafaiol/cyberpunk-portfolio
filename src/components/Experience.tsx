@@ -40,7 +40,11 @@ const Experience = () => {
             <span className="font-inter text-[#8ff5ff] text-sm font-bold uppercase tracking-widest">Chronicle</span>
           </div>
           <h2 className="font-space-grotesk text-4xl md:text-5xl font-bold text-white uppercase tracking-tight">
-            Experience <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#8ff5ff] to-[#00eefc]">Log</span>
+            <span className="glitch-wrapper" data-text="EXPERIENCE LOG">
+              <span className="glitch-text">
+                Experience <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#8ff5ff] to-[#00eefc]">Log</span>
+              </span>
+            </span>
           </h2>
         </div>
 

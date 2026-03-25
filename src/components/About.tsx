@@ -12,7 +12,11 @@ const About = () => {
             <span className="font-inter text-[#ff51fa] text-sm font-bold uppercase tracking-widest">Data Record 01</span>
           </div>
           <h2 className="font-space-grotesk text-4xl md:text-5xl font-bold text-white uppercase tracking-tight">
-            About <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff51fa] to-[#d575ff]">Entity</span>
+            <span className="glitch-wrapper" data-text="ABOUT ENTITY">
+              <span className="glitch-text">
+                About <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff51fa] to-[#d575ff]">Entity</span>
+              </span>
+            </span>
           </h2>
         </div>
 

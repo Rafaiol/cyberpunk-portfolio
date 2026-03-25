@@ -14,7 +14,11 @@ const Contact = () => {
             <div className="h-[1px] w-12 bg-[#00eefc]"></div>
           </div>
           <h2 className="font-space-grotesk text-4xl md:text-5xl font-bold text-white uppercase tracking-tight mb-4">
-            Initialize <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#8ff5ff] to-[#00eefc]">Connection</span>
+            <span className="glitch-wrapper" data-text="INITIALIZE CONNECTION">
+              <span className="glitch-text">
+                Initialize <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#8ff5ff] to-[#00eefc]">Connection</span>
+              </span>
+            </span>
           </h2>
           <p className="font-manrope text-[#a7aabc] text-lg max-w-2xl mx-auto">
             My neural link is open for new opportunities, collaborations, and queries. Send a data packet to initiate the handshake protocol.
@@ -58,11 +62,13 @@ const Contact = () => {
                 type="button" 
                 className="group relative px-8 py-4 bg-[#8ff5ff] text-[#0a0e1a] font-space-grotesk font-bold uppercase tracking-widest text-sm transition-all duration-300 overflow-hidden"
               >
-                <span className="relative z-10 flex items-center gap-2">
-                  Transmit Data
-                  <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                  </svg>
+                <span className="relative z-10 flex items-center justify-center gap-2 glitch-wrapper glitch-dark" data-text="TRANSMIT DATA">
+                  <span className="glitch-text flex items-center gap-2">
+                    Transmit Data
+                    <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </span>
                 </span>
                 <div className="absolute inset-0 border-[2px] border-[#0a0e1a]"></div>
                 <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out z-0"></div>

@@ -37,10 +37,14 @@ const Hero = () => {
           </p>
           <div className="flex flex-wrap gap-4">
             <a href="#projects" className="px-8 py-4 bg-gradient-to-br from-[#8ff5ff] to-[#00deec] text-[#0a0e1a] font-space-grotesk font-bold uppercase tracking-widest text-sm hover:shadow-[0_0_20px_rgba(143,245,255,0.6)] transition-all duration-300">
-              View Database
+              <span className="glitch-wrapper glitch-dark" data-text="VIEW DATABASE">
+                <span className="glitch-text">View Database</span>
+              </span>
             </a>
             <a href="#contact" className="px-8 py-4 border border-[#727585]/30 text-[#e2e4f7] font-space-grotesk font-bold uppercase tracking-widest text-sm hover:bg-[#8ff5ff]/10 hover:border-[#8ff5ff]/50 transition-all duration-300">
-              Initialize Contact
+              <span className="glitch-wrapper" data-text="INITIALIZE CONTACT">
+                <span className="glitch-text">Initialize Contact</span>
+              </span>
             </a>
           </div>
         </div>

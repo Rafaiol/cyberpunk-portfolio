@@ -38,7 +38,11 @@ const Projects = () => {
             <span className="font-inter text-[#d575ff] text-sm font-bold uppercase tracking-widest">Database</span>
           </div>
           <h2 className="font-space-grotesk text-4xl md:text-5xl font-bold text-white uppercase tracking-tight">
-            Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#d575ff] to-[#ff51fa]">Projects</span>
+            <span className="glitch-wrapper" data-text="FEATURED PROJECTS">
+              <span className="glitch-text">
+                Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#d575ff] to-[#ff51fa]">Projects</span>
+              </span>
+            </span>
           </h2>
         </div>
 

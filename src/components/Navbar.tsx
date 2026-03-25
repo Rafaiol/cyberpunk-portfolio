@@ -38,7 +38,9 @@ const Navbar = () => {
                 className="px-6 py-2 border border-[#ff51fa]/50 text-[#ff51fa] hover:bg-[#ff51fa]/10 transition-all duration-300 font-space-grotesk text-sm uppercase tracking-widest"
                 style={{ boxShadow: '0 0 10px rgba(255, 81, 250, 0.2)' }}
               >
-                Hire Me
+                <span className="glitch-wrapper" data-text="HIRE ME">
+                  <span className="glitch-text">Hire Me</span>
+                </span>
               </a>
             </div>
           </div>
