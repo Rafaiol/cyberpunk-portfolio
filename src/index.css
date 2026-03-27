@@ -89,11 +89,83 @@ button:hover .glitch-wrapper::after {
   animation: glitch-anim 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite reverse both;
 }
 
+/* Original smooth button glitch animation */
 @keyframes glitch-anim {
-  0% { transform: translate(0); clip-path: inset(0 0 0 0); }
-  20% { transform: translate(-0.15em, 0.05em); clip-path: inset(50% 0 20% 0); }
-  40% { transform: translate(0.05em, -0.05em); clip-path: inset(20% 0 60% 0); }
-  60% { transform: translate(-0.1em, 0.05em); clip-path: inset(80% 0 5% 0); }
-  80% { transform: translate(0.1em, -0.05em); clip-path: inset(30% 0 45% 0); }
-  100% { transform: translate(0); clip-path: inset(0 0 0 0); }
+  0%   { transform: translate(0);              clip-path: inset(0 0 0 0); }
+  20%  { transform: translate(-0.15em, 0.05em); clip-path: inset(50% 0 20% 0); }
+  40%  { transform: translate(0.05em, -0.05em); clip-path: inset(20% 0 60% 0); }
+  60%  { transform: translate(-0.1em, 0.05em);  clip-path: inset(80% 0 5% 0); }
+  80%  { transform: translate(0.1em, -0.05em);  clip-path: inset(30% 0 45% 0); }
+  100% { transform: translate(0);              clip-path: inset(0 0 0 0); }
+}
+
+
+/* ---- UPGRADED: Complex clip-path slicing glitch (from CyberPopover 2025) ---- */
+@keyframes glitch-slice {
+  0%   { clip-path: polygon(0 2%, 100% 2%, 100% 5%, 0 5%);           transform: translate(-4px, 0); }
+  8%   { clip-path: polygon(0 15%, 100% 15%, 100% 16%, 0 16%);        transform: translate(4px, 0); }
+  15%  { clip-path: polygon(0 0, 100% 0, 100% 3%, 0 3%);              transform: translate(0, 0); }
+  20%  { clip-path: polygon(0 70%, 100% 70%, 100% 80%, 0 80%);        transform: translate(4px, 0); }
+  25%  { clip-path: polygon(0 40%, 100% 40%, 100% 43%, 0 43%);        transform: translate(-4px, 0); }
+  30%  { clip-path: polygon(0 52%, 100% 52%, 100% 58%, 0 58%);        transform: translate(4px, 0); }
+  35%  { clip-path: polygon(0 60%, 100% 60%, 100% 68%, 0 68%);        transform: translate(0, 0); }
+  40%  { clip-path: polygon(0 90%, 100% 90%, 100% 94%, 0 94%);        transform: translate(-4px, 0); }
+  45%  { clip-path: polygon(0 30%, 100% 30%, 100% 35%, 0 35%);        transform: translate(4px, 0); }
+  50%  { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);          transform: translate(0, 0); }
+  55%  { clip-path: polygon(0 82%, 100% 82%, 100% 87%, 0 87%);        transform: translate(4px, 0); }
+  60%  { clip-path: polygon(0 25%, 100% 25%, 100% 27%, 0 27%);        transform: translate(-4px, 0); }
+  65%  { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);          transform: translate(0, 0); }
+  70%  { clip-path: polygon(0 55%, 100% 55%, 100% 60%, 0 60%);        transform: translate(4px, 0); }
+  75%  { clip-path: polygon(0 10%, 100% 10%, 100% 14%, 0 14%);        transform: translate(-4px, 0); }
+  80%  { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);          transform: translate(0, 0); }
+  85%  { clip-path: polygon(0 75%, 100% 75%, 100% 80%, 0 80%);        transform: translate(4px, 0); }
+  90%  { clip-path: polygon(0 0, 100% 0, 100% 3%, 0 3%);              transform: translate(-4px, 0); }
+  95%  { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);          transform: translate(0, 0); }
+  100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);          transform: translate(0, 0); }
+}
+
+/* ---- Idle Glitch: randomized background text corruption ---- */
+/* Applied via JS hook. Fires on the text node directly. */
+.idle-glitching {
+  position: relative;
+  animation: idle-glitch-body 0.6s steps(1) forwards;
+}
+
+.idle-glitching::before {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  color: #ff00ea;
+  animation: glitch-slice 0.6s steps(1) both;
+  pointer-events: none;
+  white-space: pre-wrap;
+}
+
+.idle-glitching::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  color: #8ff5ff;
+  animation: glitch-slice 0.6s steps(1) reverse both;
+  pointer-events: none;
+  white-space: pre-wrap;
+}
+
+@keyframes idle-glitch-body {
+  0%   { transform: translate(0); }
+  20%  { transform: translate(-2px, 1px); }
+  40%  { transform: translate(2px, -1px); }
+  60%  { transform: translate(-1px, 1px); }
+  80%  { transform: translate(1px, -1px); }
+  100% { transform: translate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .idle-glitching,
+  .glitch-wrapper:hover::before,
+  .glitch-wrapper:hover::after {
+    animation: none !important;
+  }
 }
