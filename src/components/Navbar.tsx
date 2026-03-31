@@ -6,8 +6,8 @@ const Navbar = () => {
 
   const navLinks = [
     { name: 'About', href: '#about' },
-    { name: 'Dashboards', href: '#dashboards' },
     { name: 'Projects', href: '#projects' },
+    { name: 'Dashboards', href: '#dashboards' },
     { name: 'Contact', href: '#contact' },
   ];
 

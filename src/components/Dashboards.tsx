@@ -4,6 +4,7 @@ import SciFiReveal from './SciFiReveal';
 
 /* ─────────────────────────────────────────────────────────
    Dashboard data – pulled from the actual README / source
+   🔗 UPDATE the `liveUrl` fields with your deployed URLs
    ───────────────────────────────────────────────────────── */
 const dashboards = [
   {
@@ -22,9 +23,12 @@ const dashboards = [
     accent: '#C4F042',
     accentDim: 'rgba(196,240,66,0.08)',
     accentBorder: 'rgba(196,240,66,0.25)',
+    accentRgb: '196,240,66',
     bgPattern: 'hope',
     category: 'HR Analytics',
     features: ['Half-donut analytics', 'Live sparklines', 'Calendar scheduler', 'Activity heat-grid'],
+    // 🔗 Replace with your deployed URL
+    liveUrl: 'https://hope-dashboard-sand.vercel.app',
   },
   {
     id: 'DB-02',
@@ -39,12 +43,15 @@ const dashboards = [
       { label: 'AI Models', value: '4' },
       { label: 'Chart Types', value: '4' },
     ],
-    accent: '#6366f1',
-    accentDim: 'rgba(99,102,241,0.08)',
-    accentBorder: 'rgba(99,102,241,0.25)',
+    accent: '#818cf8',
+    accentDim: 'rgba(129,140,248,0.08)',
+    accentBorder: 'rgba(129,140,248,0.25)',
+    accentRgb: '129,140,248',
     bgPattern: 'nexus',
     category: 'FinTech',
     features: ['AI trading assistant', 'Candlestick graphs', 'Arc portfolio gauge', 'Crypto ledger'],
+    // 🔗 Replace with your deployed URL
+    liveUrl: 'https://financial-and-cryptocurrency-portfolio-management.vercel.app',
   },
   {
     id: 'DB-03',
@@ -59,14 +66,94 @@ const dashboards = [
       { label: 'Chart Types', value: '3' },
       { label: 'Build Steps', value: '0' },
     ],
-    accent: '#2d8b8b',
-    accentDim: 'rgba(45,139,139,0.08)',
-    accentBorder: 'rgba(45,139,139,0.25)',
+    accent: '#2dd4bf',
+    accentDim: 'rgba(45,212,191,0.08)',
+    accentBorder: 'rgba(45,212,191,0.25)',
+    accentRgb: '45,212,191',
     bgPattern: 'oceanus',
     category: 'Data Analytics',
     features: ['Zero-build architecture', 'CSV auto-parse', 'Power BI UI clone', 'Ocean Depths theme'],
+    // 🔗 Replace with your deployed URL
+    liveUrl: 'https://power-bi-dashboard-sable.vercel.app',
   },
 ];
+
+/* ─── Launch Button ─── */
+function LaunchButton({ url, accent, accentDim, accentBorder }: {
+  url: string;
+  accent: string;
+  accentDim: string;
+  accentBorder: string;
+}) {
+  const [pressed, setPressed] = useState(false);
+
+  return (
+    <motion.a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      onMouseDown={() => setPressed(true)}
+      onMouseUp={() => setPressed(false)}
+      onMouseLeave={() => setPressed(false)}
+      whileHover={{ scale: 1.02 }}
+      whileTap={{ scale: 0.97 }}
+      transition={{ duration: 0.15, ease: [0.25, 1, 0.5, 1] }}
+      className="relative group/btn inline-flex items-center gap-3 px-6 py-3 rounded-xl font-space-grotesk text-sm font-bold uppercase tracking-widest overflow-hidden"
+      style={{
+        border: `1px solid ${accentBorder}`,
+        color: accent,
+        background: accentDim,
+      }}
+    >
+      {/* Ripple fill on hover */}
+      <motion.span
+        className="absolute inset-0 rounded-xl"
+        initial={{ opacity: 0 }}
+        whileHover={{ opacity: 1 }}
+        style={{ background: accentDim }}
+        transition={{ duration: 0.2 }}
+      />
+
+      {/* Glow behind button */}
+      <motion.span
+        className="absolute inset-0 rounded-xl blur-md -z-10"
+        initial={{ opacity: 0 }}
+        whileHover={{ opacity: 0.6 }}
+        style={{ background: accent }}
+        transition={{ duration: 0.3 }}
+      />
+
+      <span className="relative z-10 flex items-center gap-2.5">
+        {/* Pulsing dot */}
+        <motion.span
+          animate={pressed ? { scale: [1, 1.5, 1] } : { opacity: [0.5, 1, 0.5] }}
+          transition={{ duration: 1.5, repeat: Infinity }}
+          className="w-2 h-2 rounded-full shrink-0"
+          style={{ background: accent, boxShadow: `0 0 6px ${accent}` }}
+        />
+
+        Launch Dashboard
+
+        {/* Arrow */}
+        <motion.svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 20 20"
+          fill="currentColor"
+          className="w-4 h-4 shrink-0"
+          animate={{ x: 0 }}
+          whileHover={{ x: 3 }}
+          transition={{ duration: 0.2 }}
+        >
+          <path
+            fillRule="evenodd"
+            d="M5.22 14.78a.75.75 0 0 1 0-1.06L11.44 7.5H5.75a.75.75 0 0 1 0-1.5h7.5a.75.75 0 0 1 .75.75v7.5a.75.75 0 0 1-1.5 0V8.56l-6.22 6.22a.75.75 0 0 1-1.06 0Z"
+            clipRule="evenodd"
+          />
+        </motion.svg>
+      </span>
+    </motion.a>
+  );
+}
 
 /* ─── Individual Dashboard Card ─── */
 interface CardProps {
@@ -87,13 +174,15 @@ function DashboardCard({ db, index }: CardProps) {
       transition={{ duration: 0.9, delay: index * 0.15, ease: [0.16, 1, 0.3, 1] }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="group relative rounded-2xl overflow-hidden border transition-all duration-500 cursor-default"
+      className="group relative rounded-2xl overflow-hidden border transition-all duration-500"
       style={{
         background: hovered
           ? `linear-gradient(135deg, #111827 0%, #0a0e1a 60%, ${db.accentDim} 100%)`
           : '#0d1124',
         borderColor: hovered ? db.accentBorder : 'rgba(114,117,133,0.12)',
-        boxShadow: hovered ? `0 0 40px ${db.accentDim}, 0 20px 60px rgba(0,0,0,0.5)` : 'none',
+        boxShadow: hovered
+          ? `0 0 60px rgba(${db.accentRgb},0.08), 0 20px 60px rgba(0,0,0,0.5)`
+          : 'none',
       }}
     >
       {/* Scanning line on hover */}
@@ -155,6 +244,7 @@ function DashboardCard({ db, index }: CardProps) {
       </div>
 
       <div className="relative z-10 p-8 md:p-10">
+
         {/* Header row */}
         <div className="flex items-start justify-between mb-6">
           <div className="flex items-center gap-4">
@@ -178,15 +268,23 @@ function DashboardCard({ db, index }: CardProps) {
             </div>
           </div>
 
-          {/* Animated dot indicator */}
-          <div className="shrink-0 flex items-center gap-1.5 mt-1">
+          {/* Live status pill */}
+          <div
+            className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full border mt-1"
+            style={{ borderColor: db.accentBorder, background: db.accentDim }}
+          >
             <motion.div
-              animate={{ opacity: [0.4, 1, 0.4] }}
+              animate={{ opacity: [0.4, 1, 0.4], scale: [1, 1.2, 1] }}
               transition={{ duration: 2, repeat: Infinity }}
-              className="w-2 h-2 rounded-full"
-              style={{ background: db.accent }}
+              className="w-2 h-2 rounded-full shrink-0"
+              style={{ background: db.accent, boxShadow: `0 0 6px ${db.accent}` }}
             />
-            <span className="text-[10px] font-inter text-[#727585] uppercase tracking-widest">Live</span>
+            <span
+              className="text-[10px] font-inter font-bold uppercase tracking-widest"
+              style={{ color: db.accent }}
+            >
+              Live
+            </span>
           </div>
         </div>
 
@@ -236,16 +334,25 @@ function DashboardCard({ db, index }: CardProps) {
         {/* Divider */}
         <div className="border-t mb-6" style={{ borderColor: 'rgba(114,117,133,0.12)' }} />
 
-        {/* Tech stack */}
-        <div className="flex flex-wrap gap-2">
-          {db.stack.map((tech) => (
-            <span
-              key={tech}
-              className="px-2.5 py-1 bg-[#262b40]/60 border border-[#727585]/20 rounded text-[#727585] font-inter text-[10px] tracking-widest uppercase"
-            >
-              {tech}
-            </span>
-          ))}
+        {/* Bottom row: tech stack + launch button */}
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap gap-2">
+            {db.stack.map((tech) => (
+              <span
+                key={tech}
+                className="px-2.5 py-1 bg-[#262b40]/60 border border-[#727585]/20 rounded text-[#727585] font-inter text-[10px] tracking-widest uppercase"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+
+          <LaunchButton
+            url={db.liveUrl}
+            accent={db.accent}
+            accentDim={db.accentDim}
+            accentBorder={db.accentBorder}
+          />
         </div>
       </div>
 

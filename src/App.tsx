@@ -26,8 +26,8 @@ function App() {
           <main>
             <Hero />
             <About />
-            <Dashboards />
             <Projects />
+            <Dashboards />
             <Contact />
           </main>
           
