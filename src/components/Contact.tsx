@@ -62,7 +62,7 @@ function CyberTransmitButton({
           '--clip': CYBER_CLIP,
         } as React.CSSProperties
       }
-      className="cyber-transmit-btn"
+      className="cyber-transmit-btn w-full sm:w-auto mt-4 sm:mt-0 items-center justify-center"
     >
       {/* Backdrop layer */}
       <span className="cyber-transmit-backdrop">
@@ -185,7 +185,7 @@ const Contact = () => {
       <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-[#8ff5ff]/5 blur-[150px] pointer-events-none" />
       <div className="absolute top-1/3 left-0 w-1/3 h-1/3 bg-[#ff51fa]/5 blur-[120px] pointer-events-none" />
 
-      <div className="max-w-4xl mx-auto px-6 relative z-10">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Header */}
         <SciFiReveal direction="up">
@@ -213,7 +213,7 @@ const Contact = () => {
 
         {/* Form Board */}
         <SciFiReveal direction="up" delay={0.2}>
-          <div className="bg-[#0d1124]/90 backdrop-blur-xl border border-[#727585]/20 p-8 md:p-12 rounded-xl shadow-[0_20px_60px_rgba(0,0,0,0.7)] relative overflow-hidden">
+          <div className="bg-[#0d1124]/90 backdrop-blur-xl border border-[#727585]/20 p-6 sm:p-8 md:p-12 rounded-xl shadow-[0_20px_60px_rgba(0,0,0,0.7)] relative overflow-hidden">
 
             {/* Top accent bar */}
             <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#8ff5ff]/60 to-transparent" />
@@ -280,45 +280,49 @@ const Contact = () => {
               </AnimatePresence>
 
               {/* Footer row */}
-              <div className="pt-2 flex items-center justify-between flex-wrap gap-4">
+              <div className="pt-2 flex flex-col sm:flex-row items-center sm:justify-between gap-4">
                 {/* Status label */}
-                <AnimatePresence mode="wait">
-                  {status === 'success' && (
-                    <motion.span
-                      key="ok"
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: -10 }}
-                      className="font-inter text-[11px] text-[#34d399] uppercase tracking-widest"
-                    >
-                      ✓ Transmission successful
-                    </motion.span>
-                  )}
-                  {status === 'error' && (
-                    <motion.span
-                      key="err"
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: -10 }}
-                      className="font-inter text-[11px] text-[#ff4d6d] uppercase tracking-widest"
-                    >
-                      ✗ Signal lost — retry
-                    </motion.span>
-                  )}
-                  {(status === 'idle' || status === 'sending') && (
-                    <motion.span
-                      key="idle"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      className="font-inter text-[10px] text-[#727585] uppercase tracking-[0.2em]"
-                    >
-                      Secured channel · alpha8anis@gmail.com
-                    </motion.span>
-                  )}
-                </AnimatePresence>
+                <div className="order-2 sm:order-1 h-6">
+                  <AnimatePresence mode="wait">
+                    {status === 'success' && (
+                      <motion.span
+                        key="ok"
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -10 }}
+                        className="font-inter text-[11px] text-[#34d399] uppercase tracking-widest"
+                      >
+                        ✓ Transmission successful
+                      </motion.span>
+                    )}
+                    {status === 'error' && (
+                      <motion.span
+                        key="err"
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -10 }}
+                        className="font-inter text-[11px] text-[#ff4d6d] uppercase tracking-widest"
+                      >
+                        ✗ Signal lost — retry
+                      </motion.span>
+                    )}
+                    {(status === 'idle' || status === 'sending') && (
+                      <motion.span
+                        key="idle"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="font-inter text-[10px] text-[#727585] uppercase tracking-[0.2em]"
+                      >
+                        Secured channel · alpha8anis@gmail.com
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </div>
 
-                <CyberTransmitButton status={status} onClick={handleSubmit} />
+                <div className="order-1 sm:order-2 w-full sm:w-auto">
+                  <CyberTransmitButton status={status} onClick={handleSubmit} />
+                </div>
               </div>
 
             </form>

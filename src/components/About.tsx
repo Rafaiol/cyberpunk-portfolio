@@ -100,7 +100,7 @@ const About = () => {
 
   return (
     <section id="about" className="relative py-28 bg-transparent z-10 border-t border-[#8ff5ff]/10">
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* ── Section header ── */}
         <SciFiReveal direction="up">

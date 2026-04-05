@@ -98,7 +98,7 @@ function LaunchButton({ url, accent, accentDim, accentBorder }: {
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.97 }}
       transition={{ duration: 0.15, ease: [0.25, 1, 0.5, 1] }}
-      className="relative group/btn inline-flex items-center gap-3 px-6 py-3 rounded-xl font-space-grotesk text-sm font-bold uppercase tracking-widest overflow-hidden"
+      className="relative group/btn inline-flex flex-1 sm:flex-none justify-center items-center gap-3 px-6 py-3.5 sm:py-3 rounded-xl font-space-grotesk text-xs sm:text-sm font-bold uppercase tracking-widest overflow-hidden"
       style={{
         border: `1px solid ${accentBorder}`,
         color: accent,
@@ -243,7 +243,7 @@ function DashboardCard({ db, index }: CardProps) {
         )}
       </div>
 
-      <div className="relative z-10 p-8 md:p-10">
+      <div className="relative z-10 p-6 sm:p-8 md:p-10">
 
         {/* Header row */}
         <div className="flex items-start justify-between mb-6">
@@ -302,7 +302,7 @@ function DashboardCard({ db, index }: CardProps) {
         </p>
 
         {/* Metrics row */}
-        <div className="flex gap-6 mb-8">
+        <div className="flex flex-wrap gap-4 sm:gap-6 mb-8">
           {db.metrics.map((m) => (
             <div key={m.label}>
               <div
@@ -335,7 +335,7 @@ function DashboardCard({ db, index }: CardProps) {
         <div className="border-t mb-6" style={{ borderColor: 'rgba(114,117,133,0.12)' }} />
 
         {/* Bottom row: tech stack + launch button */}
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center justify-between gap-6 sm:gap-4 mt-auto">
           <div className="flex flex-wrap gap-2">
             {db.stack.map((tech) => (
               <span
@@ -386,7 +386,7 @@ export default function Dashboards() {
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section header */}
         <SciFiReveal direction="up">
           <div className="mb-20">

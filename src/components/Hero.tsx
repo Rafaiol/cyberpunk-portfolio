@@ -128,10 +128,10 @@ const Hero = () => {
         <div className="absolute inset-0 bg-[linear-gradient(rgba(143,245,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(143,245,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_10%,transparent_100%)]" />
       </div>
 
-      <div className="relative z-10 container mx-auto px-6 flex flex-col md:flex-row items-start justify-between w-full gap-8">
+      <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-start justify-between w-full gap-8 lg:gap-12 pb-16 lg:pb-0">
 
         {/* ── Left Panel: Intro ── */}
-        <div className="w-full md:w-[56%] p-8 rounded-2xl bg-[#141929]/70 backdrop-blur-xl border border-[#8ff5ff]/10 shadow-[0_20px_40px_rgba(0,0,0,0.6)] group relative overflow-hidden">
+        <div className="w-full lg:w-[58%] p-6 sm:p-8 rounded-2xl bg-[#141929]/70 backdrop-blur-xl border border-[#8ff5ff]/10 shadow-[0_20px_40px_rgba(0,0,0,0.6)] group relative overflow-hidden">
 
           {/* Hover sweep glow */}
           <div className="absolute top-0 right-0 w-32 h-full bg-[#8ff5ff]/5 blur-2xl transform translate-x-full group-hover:translate-x-0 transition-transform duration-1000 pointer-events-none" />
@@ -152,7 +152,7 @@ const Hero = () => {
             <h1
               ref={nameRef as React.RefObject<HTMLHeadingElement>}
               data-text="Anis Bensenouci"
-              className="font-space-grotesk text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-3 uppercase leading-tight tracking-tight"
+              className="font-space-grotesk text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-3 uppercase leading-tight tracking-tight"
             >
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#8ff5ff] to-[#00eefc]">
                 Anis Bensenouci
@@ -181,10 +181,10 @@ const Hero = () => {
 
           {/* CTA buttons */}
           <SciFiReveal direction="up" delay={1.3} width="w-full">
-            <div className="flex flex-wrap gap-4 relative z-10 mb-8">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-4 relative z-10 mb-8 w-full">
               <a
                 href="#projects"
-                className="px-7 py-3.5 bg-gradient-to-br from-[#8ff5ff] to-[#00deec] text-[#0a0e1a] font-space-grotesk font-bold uppercase tracking-widest text-sm hover:shadow-[0_0_24px_rgba(143,245,255,0.5)] transition-all duration-300"
+                className="flex-1 sm:flex-none text-center px-7 py-3.5 sm:py-4 bg-gradient-to-br from-[#8ff5ff] to-[#00deec] text-[#0a0e1a] font-space-grotesk font-bold uppercase tracking-widest text-sm rounded hover:shadow-[0_0_24px_rgba(143,245,255,0.5)] transition-all duration-300"
               >
                 <span className="glitch-wrapper glitch-dark" data-text="VIEW DATABASE">
                   <span className="glitch-text">View Database</span>
@@ -192,7 +192,7 @@ const Hero = () => {
               </a>
               <a
                 href="#contact"
-                className="px-7 py-3.5 border border-[#727585]/30 text-[#e2e4f7] font-space-grotesk font-bold uppercase tracking-widest text-sm hover:bg-[#8ff5ff]/10 hover:border-[#8ff5ff]/50 transition-all duration-300"
+                className="flex-1 sm:flex-none text-center px-7 py-3.5 sm:py-4 border border-[#727585]/30 text-[#e2e4f7] font-space-grotesk font-bold uppercase tracking-widest text-sm rounded hover:bg-[#8ff5ff]/10 hover:border-[#8ff5ff]/50 transition-all duration-300"
               >
                 <span className="glitch-wrapper" data-text="INITIALIZE CONTACT">
                   <span className="glitch-text">Initialize Contact</span>
@@ -238,7 +238,7 @@ const Hero = () => {
         </div>
 
         {/* ── Right Panel: Stats ── */}
-        <div className="w-full md:w-[38%] mt-0 space-y-4">
+        <div className="w-full lg:w-[38%] mt-8 lg:mt-0 space-y-4">
 
           <StatCard
             label="Based In"

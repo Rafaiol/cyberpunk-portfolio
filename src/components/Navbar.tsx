@@ -49,7 +49,8 @@ const Navbar = () => {
           <div className="-mr-2 flex md:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="text-[#8ff5ff] hover:text-white focus:outline-none"
+              className="p-3 text-[#8ff5ff] hover:text-white focus:outline-none rounded-lg hover:bg-[#8ff5ff]/10 transition-colors"
+              aria-expanded={isOpen}
             >
               {isOpen ? <X size={28} /> : <Menu size={28} />}
             </button>
@@ -59,18 +60,30 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden bg-[#0a0e1a]/95 backdrop-blur-xl border-b border-[#8ff5ff]/10">
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <div className="md:hidden bg-[#0a0e1a]/95 backdrop-blur-xl border-b border-[#8ff5ff]/10 shadow-2xl">
+          <div className="px-4 pt-2 pb-6 space-y-2">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="block px-3 py-2 text-base font-space-grotesk uppercase tracking-wider text-[#e2e4f7] hover:text-[#8ff5ff] hover:bg-[#1a1f30]/50"
+                className="block px-4 py-3 rounded-lg text-base font-space-grotesk uppercase tracking-wider text-[#e2e4f7] hover:text-[#8ff5ff] hover:bg-[#1a1f30]/50 transition-colors"
                 onClick={() => setIsOpen(false)}
               >
                 {link.name}
               </a>
             ))}
+            <div className="pt-4 px-4">
+              <a
+                href="#contact"
+                onClick={() => setIsOpen(false)}
+                className="block text-center px-6 py-3 border border-[#ff51fa]/50 rounded-lg text-[#ff51fa] hover:bg-[#ff51fa]/10 transition-all duration-300 font-space-grotesk text-sm uppercase tracking-widest"
+                style={{ boxShadow: '0 0 10px rgba(255, 81, 250, 0.2)' }}
+              >
+                <span className="glitch-wrapper" data-text="HIRE ME">
+                  <span className="glitch-text">Hire Me</span>
+                </span>
+              </a>
+            </div>
           </div>
         </div>
       )}

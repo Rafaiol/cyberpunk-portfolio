@@ -141,8 +141,8 @@ function ActionLink({
       whileHover={{ scale: 1.03 }}
       whileTap={{ scale: 0.96 }}
       transition={{ duration: 0.15, ease: EXPO_OUT }}
-      className="relative inline-flex items-center gap-2 px-5 py-2.5 rounded-lg
-                 font-space-grotesk text-xs font-bold uppercase tracking-widest overflow-hidden"
+      className="relative inline-flex flex-1 sm:flex-none justify-center items-center gap-2 px-4 py-3 sm:py-2.5 rounded-lg
+                 font-space-grotesk text-[10px] sm:text-xs font-bold uppercase tracking-widest overflow-hidden"
       style={{ border: `1px solid ${accentBorder}`, color: accent, background: accentDim }}
     >
       <motion.span
@@ -188,7 +188,7 @@ function FeaturedContent({ p }: { p: Project }) {
       animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
       exit={{ opacity: 0, y: -20, filter: 'blur(8px)' }}
       transition={{ duration: 0.55, ease: EXPO_OUT }}
-      className="relative z-10 p-8 md:p-10 grid md:grid-cols-5 gap-8 md:gap-12"
+      className="relative z-10 p-6 sm:p-8 md:p-10 grid md:grid-cols-5 gap-8 md:gap-12"
     >
       {/* Left — identity + description */}
       <div className="md:col-span-3 flex flex-col">
@@ -236,7 +236,7 @@ function FeaturedContent({ p }: { p: Project }) {
         </p>
 
         {/* CTA */}
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-col sm:flex-row flex-wrap gap-3 mt-auto pt-6">
           <ActionLink href={p.liveUrl} accent={p.accent} accentDim={p.accentDim} accentBorder={p.accentBorder} label="View Live" icon={<EyeIcon />} />
           <ActionLink href={p.githubUrl} accent="#727585" accentDim="rgba(114,117,133,0.07)" accentBorder="rgba(114,117,133,0.25)" label="Source Code" icon={<GithubIcon />} />
         </div>
@@ -345,7 +345,7 @@ function CompactContent({
         )}
       </AnimatePresence>
 
-      <div className="p-7 flex flex-col flex-1 relative z-10">
+      <div className="p-5 sm:p-7 flex flex-col flex-1 relative z-10">
         {/* Header */}
         <div className="flex items-start justify-between mb-5">
           <div className="flex items-center gap-3">
@@ -475,7 +475,7 @@ const Projects = () => {
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Section header */}
         <SciFiReveal direction="up">
