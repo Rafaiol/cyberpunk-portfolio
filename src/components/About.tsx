@@ -39,45 +39,7 @@ const STACK = {
   ],
 };
 
-/* ─── Domains built across all projects ─── */
-const DOMAINS = [
-  {
-    icon: '🚛',
-    title: 'Fleet & Ops Systems',
-    desc: 'MERN-stack platform with vehicle lifecycle management, automated maintenance scheduling, and tri-language i18n (EN/FR/AR). Role-based access with JWT, PDF/XLSX reporting.',
-    accent: '#f97316',
-    accentDim: 'rgba(249,115,22,0.07)',
-    accentBorder: 'rgba(249,115,22,0.25)',
-    tags: ['MERN', 'i18n', 'RBAC', 'PDF Reports'],
-  },
-  {
-    icon: '🏥',
-    title: 'Healthcare Platforms',
-    desc: 'Full-stack HMS on PERN stack with conflict-free appointment scheduling, real-time bed occupancy, automated billing, and a four-role RBAC model backed by Swagger/OpenAPI 3.0.',
-    accent: '#a78bfa',
-    accentDim: 'rgba(167,139,250,0.07)',
-    accentBorder: 'rgba(167,139,250,0.25)',
-    tags: ['PERN', 'PostgreSQL', 'OpenAPI 3.0', 'Billing'],
-  },
-  {
-    icon: '🛒',
-    title: 'E-Commerce & 3D Web',
-    desc: 'Immersive bike shop (React 19 + Three.js R3F) with 360° 3D viewer and real-time colour config, plus a full Algerian notebook store with 58-wilaya delivery pricing and order tracking.',
-    accent: '#22d3ee',
-    accentDim: 'rgba(34,211,238,0.07)',
-    accentBorder: 'rgba(34,211,238,0.25)',
-    tags: ['Three.js', 'Zustand', 'Nodemailer', 'MongoDB'],
-  },
-  {
-    icon: '📊',
-    title: 'Analytics Dashboards',
-    desc: 'Three production analytics interfaces: an HR suite (Recharts, TypeScript), a financial/crypto platform with AI assistant (GPT-4o), and a zero-build Power BI clone parsing 8 MB of CSV.',
-    accent: '#34d399',
-    accentDim: 'rgba(52,211,153,0.07)',
-    accentBorder: 'rgba(52,211,153,0.25)',
-    tags: ['Recharts', 'Chart.js', 'GPT-4o', 'PapaParse'],
-  },
-];
+
 
 const EXPO_OUT = [0.16, 1, 0.3, 1] as const;
 
@@ -115,63 +77,7 @@ function SkillBar({ name, level, accent, delay }: { name: string; level: number;
   );
 }
 
-/* ─── Domain card ─── */
-function DomainCard({ d, index }: { d: (typeof DOMAINS)[0]; index: number }) {
-  const ref = React.useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-50px' });
-  const [hovered, setHovered] = React.useState(false);
 
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 40 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.75, delay: index * 0.1, ease: EXPO_OUT }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      className="relative p-6 rounded-2xl border overflow-hidden transition-all duration-500"
-      style={{
-        borderColor: hovered ? d.accentBorder : 'rgba(114,117,133,0.12)',
-        background: hovered ? `linear-gradient(135deg, #111827 0%, #0d1124 80%, ${d.accentDim} 100%)` : '#0d1124',
-        boxShadow: hovered ? `0 0 32px rgba(0,0,0,0.5), 0 0 0 1px ${d.accentBorder}` : 'none',
-      }}
-    >
-      {/* Accent top bar */}
-      <motion.div
-        className="absolute top-0 left-0 right-0 h-[2px]"
-        animate={{ opacity: hovered ? 1 : 0.3 }}
-        transition={{ duration: 0.35 }}
-        style={{ background: `linear-gradient(90deg, transparent, ${d.accent}, transparent)` }}
-      />
-
-      <div className="flex items-start gap-4 mb-4">
-        <span className="text-2xl select-none">{d.icon}</span>
-        <div>
-          <h3
-            className="font-space-grotesk text-base font-bold uppercase tracking-wide transition-colors duration-300"
-            style={{ color: hovered ? d.accent : 'white' }}
-          >
-            {d.title}
-          </h3>
-        </div>
-      </div>
-
-      <p className="font-manrope text-[#727585] text-xs leading-relaxed mb-4">{d.desc}</p>
-
-      <div className="flex flex-wrap gap-1.5">
-        {d.tags.map((t) => (
-          <span
-            key={t}
-            className="px-2.5 py-0.5 rounded font-inter text-[9px] uppercase tracking-widest border"
-            style={{ borderColor: d.accentBorder, color: d.accent, background: d.accentDim }}
-          >
-            {t}
-          </span>
-        ))}
-      </div>
-    </motion.div>
-  );
-}
 
 /* ─── Stack category ─── */
 const CATEGORY_ACCENTS: Record<string, string> = {
@@ -387,21 +293,7 @@ const About = () => {
           </div>
         </SciFiReveal>
 
-        {/* ── Domains built ── */}
-        <SciFiReveal direction="up" delay={0.1}>
-          <div className="mb-6 flex items-center gap-4">
-            <div className="h-[1px] w-12 bg-[#d575ff]" />
-            <span className="font-inter text-[#d575ff] text-sm font-bold uppercase tracking-widest">
-              What I Build
-            </span>
-          </div>
-        </SciFiReveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {DOMAINS.map((d, i) => (
-            <DomainCard key={d.title} d={d} index={i} />
-          ))}
-        </div>
 
         {/* Bottom rule */}
         <SciFiReveal direction="up" delay={0.3}>
