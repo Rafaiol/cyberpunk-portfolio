@@ -113,7 +113,16 @@ export default function IntroSequence({ onComplete }: IntroSequenceProps) {
       {/* 3D Model Phase */}
       {(phase === 'model' || phase === 'transitioning') && (
         <div className={`spline-wrapper ${phase === 'model' ? 'power-on' : ''} ${phase === 'transitioning' ? 'fade-out-scene' : ''}`}>
-          <div className={`spline-hint ${phase === 'model' ? 'hint-delay' : ''}`}>CLICK SYSTEM BATTERY TO INITIALIZE</div>
+          <div className={`spline-hint ${phase === 'model' ? 'hint-delay' : ''} pointer-events-auto flex items-center justify-center gap-2 font-space-grotesk text-2xl md:text-3xl font-bold uppercase tracking-widest`}>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#d575ff] to-[#ff51fa] drop-shadow-[0_0_10px_rgba(255,0,234,0.6)]">
+              PRESS TO
+            </span>
+            <span className="glitch-wrapper slow-glitch" data-text="INITIATE">
+              <span className="glitch-text text-transparent bg-clip-text bg-gradient-to-r from-[#d575ff] to-[#ff51fa] drop-shadow-[0_0_10px_rgba(255,0,234,0.6)]">
+                INITIATE
+              </span>
+            </span>
+          </div>
           
           {/* We set pointer-events: none on the spline to kill native camera look-at and hover styles */}
           <div className="spline-scene-lock">
