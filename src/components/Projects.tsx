@@ -125,7 +125,6 @@ type Project = typeof projects[0];
 
 /* ─── Easing presets ─── */
 const EXPO_OUT = [0.16, 1, 0.3, 1] as const;
-const EXPO_IN  = [0.7, 0, 0.84, 0] as const;
 
 /* ─── Shared action link button ─── */
 function ActionLink({
@@ -455,14 +454,12 @@ function CompactContent({
    ───────────────────────────────────────────────────────────── */
 const Projects = () => {
   const [featuredId, setFeaturedId] = useState('PRJ-01');
-  const [prevFeaturedId, setPrevFeaturedId] = useState<string | null>(null);
 
-  const featured = projects.find((p) => p.id === featuredId)!;
+  const featured = projects.find((p) => p.id === featuredId) || projects[0];
   const grid     = projects.filter((p) => p.id !== featuredId);
 
   const handleSelect = (id: string) => {
     if (id === featuredId) return;
-    setPrevFeaturedId(featuredId);
     setFeaturedId(id);
   };
 

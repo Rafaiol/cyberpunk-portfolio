@@ -13,9 +13,17 @@ export default function NeuralGridBackground() {
     let width = canvas.width = window.innerWidth;
     let height = canvas.height = window.innerHeight;
 
-    let mouse = { x: -9999, y: -9999 };
-    const squareSize = 80;
-    const grid: any[] = [];
+    const squareSize = 40;
+    const mouse = { x: -9999, y: -9999 };
+
+    interface GridCell {
+      x: number;
+      y: number;
+      alpha: number;
+      fading: boolean;
+      lastTouched: number;
+    }
+    const grid: GridCell[] = [];
     let animationFrameId: number;
 
     function initGrid() {
