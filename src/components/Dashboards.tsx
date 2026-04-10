@@ -28,7 +28,7 @@ const dashboards = [
     category: 'HR Analytics',
     features: ['Half-donut analytics', 'Live sparklines', 'Calendar scheduler', 'Activity heat-grid'],
     // 🔗 Replace with your deployed URL
-    liveUrl: 'https://hope-dashboard-sand.vercel.app',
+    liveUrl: 'https://hope-dashboard-lovat.vercel.app',
   },
   {
     id: 'DB-02',
@@ -51,7 +51,7 @@ const dashboards = [
     category: 'FinTech',
     features: ['AI trading assistant', 'Candlestick graphs', 'Arc portfolio gauge', 'Crypto ledger'],
     // 🔗 Replace with your deployed URL
-    liveUrl: 'https://financial-and-cryptocurrency-portfolio-management.vercel.app',
+    liveUrl: 'https://crypto-currency-portfolio.vercel.app',
   },
   {
     id: 'DB-03',

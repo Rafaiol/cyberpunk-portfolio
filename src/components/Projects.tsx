@@ -32,7 +32,7 @@ const projects = [
     accentDim: 'rgba(249,115,22,0.07)',
     accentBorder: 'rgba(249,115,22,0.3)',
     accentRgb: '249,115,22',
-    liveUrl: '#',
+    liveUrl: 'https://fleet-management-app-alpha.vercel.app',
     githubUrl: 'https://github.com/Rafaiol/Fleet-Management-App',
   },
   {
@@ -60,12 +60,12 @@ const projects = [
     accentDim: 'rgba(34,211,238,0.07)',
     accentBorder: 'rgba(34,211,238,0.3)',
     accentRgb: '34,211,238',
-    liveUrl: '#',
+    liveUrl: 'https://velo-vibe.vercel.app',
     githubUrl: '#',
   },
   {
     id: 'PRJ-03',
-    title: 'Hospital Manager (HMS)',
+    title: 'AuraCare — Hospital Manager',
     subtitle: 'Healthcare Operations Platform',
     category: 'Full-Stack · PERN',
     description:
@@ -88,7 +88,7 @@ const projects = [
     accentDim: 'rgba(167,139,250,0.07)',
     accentBorder: 'rgba(167,139,250,0.3)',
     accentRgb: '167,139,250',
-    liveUrl: '#',
+    liveUrl: 'https://aura-care-topaz.vercel.app',
     githubUrl: '#',
   },
   {
