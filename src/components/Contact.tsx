@@ -160,10 +160,11 @@ const Contact = () => {
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,
         {
-          from_name:  fields.name,
+          name:       fields.name,
           from_email: fields.email,
+          email:      fields.email,
+          title:      'New Portfolio Message',
           message:    fields.message,
-          to_email:   'alpha8anis@gmail.com',
         },
         EMAILJS_PUBLIC_KEY,
       );
@@ -171,8 +172,11 @@ const Contact = () => {
       setFields({ name: '', email: '', message: '' });
       // Reset to idle after 4 seconds
       setTimeout(() => setStatus('idle'), 4000);
-    } catch (err) {
+    } catch (err: unknown) {
       console.error('EmailJS error:', err);
+      if (typeof err === 'object' && err !== null && 'text' in err) {
+        console.error('EmailJS error details:', (err as { text: string }).text);
+      }
       setStatus('error');
       setTimeout(() => setStatus('idle'), 3500);
     }
